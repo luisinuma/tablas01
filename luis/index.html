@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios de Tablas HTML</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #dc3545;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            text-align: center;
+        }
+
+        .ejercicio {
+            margin-bottom: 50px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #dc3545;
+        }
+
+        .ejercicio h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .ejercicio-descripcion {
+            color: #555;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+            font-style: italic;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #dee2e6;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+
+        td {
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        tbody tr {
+            transition: background 0.3s ease;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        tbody tr:hover {
+            background: #e3f2fd;
+            transform: scale(1.01);
+        }
+
+        .tabla-titulo {
+            text-align: right;
+            font-weight: bold;
+            color: #dc3545;
+            margin-top: 10px;
+            font-size: 1.1em;
+        }
+
+        .imagen-placeholder {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .video-section {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-section h2 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto 0;
+            display: none;
+        }
+
+        .video-container.active {
+            display: block;
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 450px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            border: none;
+        }
+
+        .video-button {
+            background: white;
+            color: #ee5a6f;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .video-button:hover {
+            background: #333;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-button:active {
+            transform: translateY(0);
+        }
+
+        .video-button.hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            table {
+                font-size: 0.85em;
+            }
+
+            th, td {
+                padding: 10px 5px;
+            }
+
+            .video-button {
+                padding: 15px 35px;
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Ejercicios de Tablas</h1>
+        <p class="subtitle">Elaborar código en HTML para crear:</p>
+
+        <!-- Ejercicio 1 -->
+        <div class="ejercicio">
+            <h2>Ejercicio 1: Números de Teléfono</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th colspan="3">Números de Teléfono</th>
+                    </tr>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Teléfono</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Pablo</td>
+                        <td>García</td>
+                        <td>123456789</td>
+                    </tr>
+                    <tr>
+                        <td>Pedro</td>
+                        <td>Sanchez</td>
+                        <td>234567890</td>
+                    </tr>
+                    <tr>
+                        <td>Antonio</td>
+                        <td>Fernandez</td>
+                        <td>345678901</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Ejercicio 2 -->
+        <div class="ejercicio">
+            <h2>Ejercicio 2: Colocar 1 imagen</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Imagen</th>
+                        <th>Contenido 1</th>
+                        <th>Contenido 2</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="3">
+                            <div class="imagen-placeholder">
+                                🖼️<br>IMAGEN
+                            </div>
+                        </td>
+                        <td>contenido 1</td>
+                        <td>contenido 2</td>
+                    </tr>
+                    <tr>
+                        <td>contenido 3</td>
+                        <td>contenido 4</td>
+                    </tr>
+                    <tr>
+                        <td>contenido 5</td>
+                        <td>contenido 6</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Ejercicio 3 -->
+        <div class="ejercicio">
+            <h2>Ejercicio 3: Estructura de tablas anidadas</h2>
+            <div class="ejercicio-descripcion">
+                Dividir la estructura en varias tablas, hasta conseguir lo que deseamos. Por ejemplo, separar la primera fila en una sola tabla (de una sola fila y cuatro celdas), otra tabla más para las filas segunda y tercera (sería una tabla con dos filas y 3 columnas solo) y finalmente para terminar ese diseño, colocar abajo de las tablas anteriores otra tabla como la primera, con una sola fila y cuatro celdas.
+            </div>
+
+            <!-- Tabla 1 -->
+            <table>
+                <tbody>
+                    <tr>
+                        <td>a1</td>
+                        <td>a2</td>
+                        <td>a3</td>
+                        <td>a4</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="tabla-titulo">Tabla 1</p>
+
+            <!-- Tabla 2 -->
+            <table>
+                <tbody>
+                    <tr>
+                        <td>b1</td>
+                        <td colspan="2" rowspan="2">central</td>
+                        <td>b4</td>
+                    </tr>
+                    <tr>
+                        <td>c1</td>
+                        <td>c4</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="tabla-titulo">Tabla 2</p>
+
+            <!-- Tabla 3 -->
+            <table>
+                <tbody>
+                    <tr>
+                        <td>d1</td>
+                        <td>d2</td>
+                        <td>d3</td>
+                        <td>d4</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="tabla-titulo">Tabla 3</p>
+        </div>
+
+        <!-- Sección de Video -->
+        <div class="video-section">
+            <h2>🎥 Video Bonus: Animales Salvajes</h2>
+            <button class="video-button" id="videoBtn" onclick="mostrarVideo()">
+                ▶️ VER VIDEO
+            </button>
+            <div class="video-container" id="videoContainer">
+                <iframe 
+                    id="videoFrame"
+                    src="" 
+                    title="Video de Animales Salvajes" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function mostrarVideo() {
+            const videoContainer = document.getElementById('videoContainer');
+            const videoBtn = document.getElementById('videoBtn');
+            const videoFrame = document.getElementById('videoFrame');
+            
+            // Mostrar el contenedor del video
+            videoContainer.classList.add('active');
+            
+            // Ocultar el botón
+            videoBtn.classList.add('hidden');
+            
+            // Cargar el video de YouTube con autoplay
+            // Video: "Los 10 Animales Más Peligrosos del Mundo" (~4 minutos)
+            videoFrame.src = "https://www.youtube.com/embed/LXb3EKWsInQ?autoplay=1&rel=0";
+            
+            // Hacer scroll suave hacia el video
+            setTimeout(() => {
+                videoContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+    </script>
+</body>
+</html>
